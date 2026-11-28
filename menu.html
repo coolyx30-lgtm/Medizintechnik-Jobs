@@ -1,53 +1,117 @@
 <!doctype html>
 <html lang="de">
 <head>
-<script>(function(){try{var t=localStorage.getItem("mtj-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<script>(function(){try{var t=localStorage.getItem("mtj-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}document.documentElement.className+=" js";})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Medizintechnik-Jobs · Übersicht</title>
-<meta name="description" content="Alle Seiten zur Jobsuche in der Medizintechnik: Stellenkarte, Netzwerk, MEDICA, Karrierewege, Beratung, Reflexion, Interviewtraining, Bewerbungs-Tracker, Zielstädte und Wohnungssuche.">
+<meta name="description" content="Alle Seiten zur Jobsuche in der Medizintechnik: Stellenkarte, Netzwerk, MEDICA, Karrierewege, Beratung, Reflexion, Interviewtraining, Bewerbungs-Tracker, Normen, Unterlagen, Zielstädte, Wohnungssuche und Grenzgänger.">
 <link rel="stylesheet" href="assets/site.css">
 <style>
 *{box-sizing:border-box}
 body{margin:0}
-.wrap{margin:0 auto;padding:48px 20px 64px}
+.wrap{margin:0 auto;padding:40px 20px 64px}
 .hub{max-width:1040px}
-.intro{display:grid;gap:6px;margin:0 0 36px}
+.intro{display:grid;gap:6px;margin:0 0 20px}
 .intro h1{font-size:clamp(30px,4vw,40px);margin:0}
 .intro .lead{max-width:62ch;font-size:17px}
-.feature{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow-sm);margin:0 0 40px}
-.feature .txt{padding:28px 30px;display:flex;flex-direction:column;gap:10px}
-.feature h2{margin:0;font-size:24px}
-.feature p{margin:0;color:var(--ink2);max-width:52ch}
-.feature .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.feature .meta{margin-top:auto;padding-top:12px;font-size:13px;color:var(--ink3)}
-.feature .art{position:relative;background:var(--accent-soft);min-height:240px;overflow:hidden}
-.feature .art svg{position:absolute;inset:0;width:100%;height:100%}
-.phase{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;padding:28px 0;border-top:1px solid var(--line)}
-.phase h2{font-size:18px;margin:2px 0 0}
-.phase .ph-sub{font-size:13.5px;color:var(--ink3);margin:4px 0 0}
-.items{display:grid;gap:0}
-.item{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:16px;align-items:start;padding:16px 0}
-.item+.item{border-top:1px solid var(--line2)}
+
+/* ---------- Zylinder-Karussell ---------- */
+.stage{position:relative;margin:0 0 8px;overflow-x:clip;--face-w:264px;--face-h:148px;--persp:1150px}
+.stage .bg{position:absolute;inset:-10px 0 auto;height:var(--face-h);pointer-events:none;opacity:.55}
+.stage .bg svg{width:100%;height:100%}
+.cyl{position:relative;height:calc(var(--face-h) + 44px);display:grid;place-items:center;
+  perspective:var(--persp);perspective-origin:50% 45%;
+  touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.cyl.grabbing{cursor:grabbing}
+.drum{position:relative;width:var(--face-w);height:var(--face-h);transform-style:preserve-3d;
+  transform:translateZ(calc(-1 * var(--r,560px))) rotateY(var(--rot,0deg))}
+.drum.snap{transition:transform 320ms cubic-bezier(.23,1,.32,1)}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:9px;
+  padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:var(--paper);
+  box-shadow:var(--shadow-sm);text-decoration:none;color:var(--ink);backface-visibility:hidden;
+  transition:border-color .18s cubic-bezier(.23,1,.32,1),box-shadow .18s cubic-bezier(.23,1,.32,1),transform .16s cubic-bezier(.23,1,.32,1)}
+.face:hover{text-decoration:none}
+.face .fk{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.face .fi{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--chip);color:var(--accent);flex:0 0 auto}
+.face .fi svg{width:19px;height:19px}
+.face .ft{font-size:18px;font-weight:600;line-height:1.2;letter-spacing:-.01em}
+.face.is-front{border-color:var(--accent);box-shadow:var(--shadow)}
+.face.is-front .fi{background:var(--accent-soft)}
+.face:active{transform:scale(.985)}
+.face:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.cyl-ctrl{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 22px}
+.cyl-ctrl button{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);
+  display:grid;place-items:center;cursor:pointer;
+  transition:border-color .15s cubic-bezier(.23,1,.32,1),transform .14s cubic-bezier(.23,1,.32,1)}
+.cyl-ctrl button:active{transform:scale(.94)}
+.cyl-ctrl button svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.cyl-ctrl .count{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--ink3);font-variant-numeric:tabular-nums;min-width:62px;text-align:center}
+.dots{display:flex;gap:5px;justify-content:center;margin:0 0 20px}
+.dots i{width:5px;height:5px;border-radius:50%;background:var(--line);transition:background-color .2s cubic-bezier(.23,1,.32,1),transform .2s cubic-bezier(.23,1,.32,1)}
+.dots i.on{background:var(--accent);transform:scale(1.5)}
+
+/* ---------- Detailtafel ---------- */
+.detail{border:1px solid var(--line);border-radius:18px;background:var(--paper);box-shadow:var(--shadow-sm);
+  padding:26px 28px;min-height:188px}
+.detail .dk{font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+.detail h2{margin:0;font-size:23px}
+.detail p{margin:9px 0 0;color:var(--ink2);max-width:66ch}
+.detail .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.detail .subl{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:12px;font-size:13.5px}
+.detail .subl a{font-weight:500}
+.detail .meta{margin-top:12px;font-size:13px;color:var(--ink3)}
+.detail .inner{transition:opacity 170ms cubic-bezier(.23,1,.32,1),transform 170ms cubic-bezier(.23,1,.32,1)}
+.detail .inner.swap{opacity:0;transform:translateY(5px)}
+.hint{font-size:13px;color:var(--ink3);margin:14px 0 0;text-align:center}
+
+/* ---------- Liste (Quelle der Inhalte, Fallback ohne JavaScript) ---------- */
+.allpages{margin-top:34px;border-top:1px solid var(--line);padding-top:18px}
+.allpages > summary{font-size:14.5px;font-weight:500;color:var(--ink2);padding:4px 0}
+.allpages > summary:hover{color:var(--accent)}
+#pages{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:0}
+#pages > li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:16px;align-items:start;padding:16px 0}
+#pages > li + li{border-top:1px solid var(--line2)}
 .ico{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:var(--chip);color:var(--accent)}
 .ico svg{width:20px;height:20px}
-.item h3{margin:0;font-size:17px}
-.item h3 a{color:var(--ink);text-decoration:none}
-.item h3 a:hover{color:var(--accent);text-decoration:underline}
-.item p{margin:4px 0 0;color:var(--ink2);font-size:15px;max-width:60ch}
-.item .subl{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:13.5px}
-.item .subl a{font-weight:500}
-.item .meta{font-size:12.5px;color:var(--ink3);margin-top:6px}
-.item .go{align-self:center}
+#pages h3{margin:0;font-size:17px}
+#pages h3 a{color:var(--ink);text-decoration:none}
+#pages h3 a:hover{color:var(--accent);text-decoration:underline}
+#pages p{margin:4px 0 0;color:var(--ink2);font-size:15px;max-width:60ch}
+#pages .subl{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:13.5px}
+#pages .meta{font-size:12.5px;color:var(--ink3);margin-top:6px}
+#pages .go{align-self:center}
+html:not(.js) .stage,html:not(.js) .cyl-ctrl,html:not(.js) .dots,html:not(.js) .detail,html:not(.js) .hint{display:none}
+html:not(.js) .allpages > summary{display:none}
+
 footer{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--ink3)}
-@media (max-width:760px){
-  .feature{grid-template-columns:1fr}
-  .feature .art{min-height:160px;order:-1}
-  .feature .txt{padding:22px 20px}
-  .phase{grid-template-columns:1fr;gap:6px;padding:22px 0}
-  .item{grid-template-columns:36px minmax(0,1fr);gap:12px}
+
+@media (hover:hover) and (pointer:fine){
+  .face:hover{border-color:var(--ink3)}
+  .face.is-front:hover{border-color:var(--accent)}
+  .cyl-ctrl button:hover{border-color:var(--ink3)}
+}
+@media (max-width:860px){
+  .stage{--face-w:218px;--face-h:138px;--persp:900px}
+  .detail{padding:22px 20px}
+}
+@media (max-width:560px){
+  .stage{--face-w:180px;--face-h:128px;--persp:720px}
+  .face{padding:14px 15px;gap:7px;border-radius:14px}
+  .face .ft{font-size:16px}
+  .face .fi{width:34px;height:34px}
+  .detail h2{font-size:20px}
+  #pages > li{grid-template-columns:36px minmax(0,1fr);gap:12px}
   .ico{width:36px;height:36px}
-  .item .go{grid-column:2;justify-self:start;margin-top:4px}
+  #pages .go{grid-column:2;justify-self:start;margin-top:4px}
+}
+@media (prefers-reduced-motion:reduce){
+  .drum.snap{transition:none}
+  .detail .inner{transition:none}
+  .detail .inner.swap{opacity:1;transform:none}
 }
 </style>
 </head>
@@ -58,42 +122,45 @@ footer{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-si
     <p class="lead">Alles für den Berufseinstieg in der Medizintechnik an einem Ort: offene Stellen und Zielfirmen, das eigene Netzwerk, Vorbereitung auf Bewerbung und Gespräch und die Frage, wo man danach wohnt.</p>
   </header>
 
-  <section class="feature" aria-labelledby="f-karte">
-    <div class="txt">
-      <h2 id="f-karte">Stellenkarte</h2>
-      <p>Einstiegsstellen in Entwicklung, R&amp;D, Test, Qualität und Regulatory in Baden-Württemberg, Bayern, der Nordschweiz und Österreich, dazu Zielfirmen ohne aktuelle Anzeige. Mit Filtern nach Jobbereich, Erfahrung und Region.</p>
-      <div class="acts">
-        <a class="btn" href="index.html">Stellenkarte öffnen</a>
-        <a class="btn sec" href="Stellenrecherche_Berufseinstieg_Medizintechnik.pdf">PDF</a>
-        <a class="btn sec" href="Stellenrecherche_Berufseinstieg_Medizintechnik.docx">Word</a>
-      </div>
-      <div class="meta">Wird alle 3 Tage automatisch aktualisiert.</div>
-    </div>
-    <div class="art" aria-hidden="true">
-      <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice">
-        <defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="var(--accent)" opacity=".18"/></pattern></defs>
-        <rect width="400" height="260" fill="url(#g)"/>
-        <path data-depth="1" d="M40 210 C110 150 150 190 210 120 S320 70 370 40" fill="none" stroke="var(--accent)" stroke-opacity=".25" stroke-width="2" stroke-dasharray="4 6"/>
-        <g data-depth="2" font-family="IBM Plex Mono,monospace" font-size="11" font-weight="600" fill="#fff" text-anchor="middle">
-          <g transform="translate(206 112)"><rect x="-14" y="-14" width="28" height="28" rx="8" fill="#0B6E79" stroke="#fff" stroke-width="2"/><text y="4">12</text></g>
-          <g transform="translate(150 168)"><rect x="-14" y="-14" width="28" height="28" rx="8" fill="#2563eb" stroke="#fff" stroke-width="2"/><text y="4">4</text></g>
-          <g transform="translate(286 82)"><rect x="-14" y="-14" width="28" height="28" rx="8" fill="#7c3aed" stroke="#fff" stroke-width="2"/><text y="4">27</text></g>
-          <g transform="translate(96 120)"><rect x="-14" y="-14" width="28" height="28" rx="8" fill="#a16207" stroke="#fff" stroke-width="2"/><text y="4">9</text></g>
-          <g transform="translate(330 170)"><rect x="-14" y="-14" width="28" height="28" rx="8" fill="#0d9488" stroke="#fff" stroke-width="2"/><text y="4">31</text></g>
-        </g>
-        <circle data-depth="2" cx="236" cy="190" r="17" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
-        <text x="236" y="194" font-family="IBM Plex Mono,monospace" font-size="11.5" font-weight="600" fill="var(--ink)" text-anchor="middle">36</text>
-        <circle cx="180" cy="60" r="6" fill="var(--paper)" stroke="#6B7F87" stroke-width="2.5"/>
-        <circle cx="62" cy="64" r="6" fill="#E8794F"/>
-        <circle cx="356" cy="226" r="6" fill="var(--paper)" stroke="#6B7F87" stroke-width="2.5"/>
+  <div class="stage">
+    <div class="bg" aria-hidden="true">
+      <svg viewBox="0 0 900 160" preserveAspectRatio="none">
+        <defs><pattern id="menu-dotgrid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="var(--accent)" opacity=".2"/></pattern></defs>
+        <rect width="900" height="160" fill="url(#menu-dotgrid)"/>
+        <path data-depth="1" d="M20 130 C210 70 330 120 470 60 S760 30 880 14" fill="none" stroke="var(--accent)" stroke-opacity=".22" stroke-width="2" stroke-dasharray="4 7"/>
       </svg>
     </div>
-  </section>
+    <div class="cyl" id="cyl" role="group" aria-label="Seiten-Karussell, mit den Pfeiltasten drehen">
+      <div class="drum" id="drum"></div>
+    </div>
+  </div>
 
-  <section class="phase" aria-labelledby="p1">
-    <div><h2 id="p1">Stellen und Kontakte finden</h2><p class="ph-sub">Wo es passende Arbeitgeber gibt und wen ich dort kenne.</p></div>
-    <div class="items">
-      <article class="item">
+  <div class="cyl-ctrl">
+    <button type="button" id="prev" aria-label="Eine Seite zurück"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <span class="count" id="count" aria-live="polite"></span>
+    <button type="button" id="next" aria-label="Eine Seite weiter"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <div class="dots" id="dots" aria-hidden="true"></div>
+
+  <div class="detail" id="detail"><div class="inner"></div></div>
+  <p class="hint">Zylinder ziehen, scrollen oder mit ← → drehen. Klick auf die vordere Karte öffnet die Seite.</p>
+
+  <details class="allpages" open>
+    <summary>Alle Seiten als Liste</summary>
+    <ul id="pages">
+
+      <li data-short="Stellenkarte" data-group="Finden">
+        <div class="ico" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></div>
+        <div>
+          <h3><a href="index.html">Stellenkarte</a></h3>
+          <p>Einstiegsstellen in Entwicklung, R&amp;D, Test, Qualität und Regulatory in Baden-Württemberg, Bayern, der Nordschweiz und Österreich, dazu Zielfirmen ohne aktuelle Anzeige. Mit Filtern nach Jobbereich, Erfahrung und Region.</p>
+          <div class="subl"><a href="Stellenrecherche_Berufseinstieg_Medizintechnik.pdf">PDF</a><a href="Stellenrecherche_Berufseinstieg_Medizintechnik.docx">Word</a></div>
+          <div class="meta">Wird alle 3 Tage automatisch aktualisiert.</div>
+        </div>
+        <a class="btn go" href="index.html">Stellenkarte öffnen</a>
+      </li>
+
+      <li data-short="Netzwerk" data-group="Finden">
         <div class="ico" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="5" r="2"/><circle cx="19.5" cy="5" r="2"/><circle cx="4.5" cy="19" r="2"/><circle cx="19.5" cy="19" r="2"/><path d="M6.2 6.3 9.8 10M17.8 6.3 14.2 10M6.2 17.7l3.6-3.7M17.8 17.7l-3.6-3.7"/></svg></div>
         <div>
           <h3><a href="netzwerk/">Netzwerk nach Firmen</a></h3>
@@ -102,8 +169,9 @@ footer{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-si
           <div class="meta">Stand 01.11.2026</div>
         </div>
         <a class="btn sec go" href="netzwerk/">Netzwerk öffnen</a>
-      </article>
-      <article class="item">
+      </li>
+
+      <li data-short="MEDICA" data-group="Finden">
         <div class="ico" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3M3 12h18M12 12v3"/></svg></div>
         <div>
           <h3><a href="medica/">MEDICA 2026</a></h3>
@@ -112,14 +180,9 @@ footer{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-si
           <div class="meta">Messe 16. bis 19.11.2026 in Düsseldorf</div>
         </div>
         <a class="btn sec go" href="medica/">Aussteller ansehen</a>
-      </article>
-    </div>
-  </section>
+      </li>
 
-  <section class="phase" aria-labelledby="p2">
-    <div><h2 id="p2">Orientieren</h2><p class="ph-sub">Was zu mir passt und wohin es beruflich gehen kann.</p></div>
-    <div class="items">
-      <article class="item">
+      <li data-short="Reflexion" data-group="Orientieren">
         <div class="ico" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8.5 11l2 2 3.5-4"/></svg></div>
         <div>
           <h3><a href="reflexion/">Reflexion und Profil</a></h3>
@@ -127,8 +190,9 @@ footer{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-si
           <div class="meta">Notizen bleiben nur im eigenen Browser gespeichert.</div>
         </div>
         <a class="btn sec go" href="reflexion/">Reflexion starten</a>
-      </article>
-      <article class="item">
+      </li>
+
+      <li data-short="Karriere" data-group="Orientieren">
         <div class="ico" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h4v-5H4zM10 20h4V10h-4zM16 20h4V4h-4z"/></svg></div>
         <div>
           <h3><a href="karriere/">Karriere in der Medizintechnik</a></h3>
@@ -137,8 +201,9 @@ footer{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-si
           <div class="meta">Stand November 2026</div>
         </div>
         <a class="btn sec go" href="karriere/">Recherche lesen</a>
-      </article>
-      <article class="item">
+      </li>
+
+      <li data-short="KI &amp; Jobmarkt" data-group="Orientieren">
         <div class="ico" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9.5" cy="10.5" r="1.3"/><circle cx="14.5" cy="10.5" r="1.3"/><path d="M9 15h6"/><path d="M12 4V2M2 12h2M20 12h2"/></svg></div>
         <div>
           <h3><a href="ki/">KI und der Jobmarkt</a></h3>
@@ -147,8 +212,9 @@ footer{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-si
           <div class="meta">Stand November 2026</div>
         </div>
         <a class="btn sec go" href="ki/">Recherche lesen</a>
-      </article>
-      <article class="item">
+      </li>
+
+      <li data-short="Beratung" data-group="Orientieren">
         <div class="ico" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div>
         <div>
           <h3><a href="beratung/">Beratungsangebote</a></h3>
@@ -157,14 +223,9 @@ footer{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-si
           <div class="meta">Stand November 2026</div>
         </div>
         <a class="btn sec go" href="beratung/">Angebote ansehen</a>
-      </article>
-    </div>
-  </section>
+      </li>
 
-  <section class="phase" aria-labelledby="p3">
-    <div><h2 id="p3">Bewerben</h2><p class="ph-sub">Bewerbungen im Blick behalten und Gespräche üben.</p></div>
-    <div class="items">
-      <article class="item">
+      <li data-short="Tracker" data-group="Bewerben">
         <div class="ico" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 2v4M16 2v4M4 10h16M8 14l2 2 4-4"/></svg></div>
         <div>
           <h3><a href="tracker/">Bewerbungs-Tracker</a></h3>
@@ -172,8 +233,9 @@ footer{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-si
           <div class="meta">Einträge bleiben nur im eigenen Browser gespeichert.</div>
         </div>
         <a class="btn sec go" href="tracker/">Tracker öffnen</a>
-      </article>
-      <article class="item">
+      </li>
+
+      <li data-short="Normen" data-group="Bewerben">
         <div class="ico" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></div>
         <div>
           <h3><a href="normen/">Normen und Regulatorik</a></h3>
@@ -182,8 +244,9 @@ footer{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-si
           <div class="meta">Stand November 2026</div>
         </div>
         <a class="btn sec go" href="normen/">Lernblatt öffnen</a>
-      </article>
-      <article class="item">
+      </li>
+
+      <li data-short="Unterlagen" data-group="Bewerben">
         <div class="ico" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M8.5 13h7M8.5 17h5"/></svg></div>
         <div>
           <h3><a href="unterlagen/">Bewerbungsunterlagen</a></h3>
@@ -192,8 +255,9 @@ footer{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-si
           <div class="meta">Eingaben bleiben nur im eigenen Browser gespeichert.</div>
         </div>
         <a class="btn sec go" href="unterlagen/">Unterlagen vorbereiten</a>
-      </article>
-      <article class="item">
+      </li>
+
+      <li data-short="Interview" data-group="Bewerben">
         <div class="ico" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3M8 21h8"/></svg></div>
         <div>
           <h3><a href="interview/">Interviewtraining</a></h3>
@@ -202,14 +266,9 @@ footer{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-si
           <div class="meta">Fortschritt bleibt nur im eigenen Browser gespeichert.</div>
         </div>
         <a class="btn sec go" href="interview/">Training starten</a>
-      </article>
-    </div>
-  </section>
+      </li>
 
-  <section class="phase" aria-labelledby="p4">
-    <div><h2 id="p4">Umziehen</h2><p class="ph-sub">Wo es sich gut leben lässt und wie man dort eine Wohnung findet.</p></div>
-    <div class="items">
-      <article class="item">
+      <li data-short="Zielstädte" data-group="Umziehen">
         <div class="ico" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l4-3v14M9 21V4l6 3v14M15 21V11l4 2v8"/></svg></div>
         <div>
           <h3><a href="staedte/">Zielstädte</a></h3>
@@ -218,8 +277,9 @@ footer{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-si
           <div class="meta">Stand November 2026</div>
         </div>
         <a class="btn sec go" href="staedte/">Städte vergleichen</a>
-      </article>
-      <article class="item">
+      </li>
+
+      <li data-short="Wohnen" data-group="Umziehen">
         <div class="ico" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><circle cx="12" cy="14" r="2.2"/><path d="m13.6 15.6 2.4 2.4"/></svg></div>
         <div>
           <h3><a href="wohnen/">Wohnungssuche</a></h3>
@@ -228,8 +288,9 @@ footer{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-si
           <div class="meta">Häkchen bleiben nur im eigenen Browser gespeichert.</div>
         </div>
         <a class="btn sec go" href="wohnen/">Leitfaden öffnen</a>
-      </article>
-      <article class="item">
+      </li>
+
+      <li data-short="Grenzgänger" data-group="Umziehen">
         <div class="ico" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 7h4l-2 4 2 4H5"/><path d="M19 7h-4l2 4-2 4h4"/></svg></div>
         <div>
           <h3><a href="grenzgaenger/">Grenzgänger und Auswandern</a></h3>
@@ -238,12 +299,211 @@ footer{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-si
           <div class="meta">Stand November 2026</div>
         </div>
         <a class="btn sec go" href="grenzgaenger/">Recherche lesen</a>
-      </article>
-    </div>
-  </section>
+      </li>
+
+    </ul>
+  </details>
 
   <footer>Alle Seiten sind öffentlich über GitHub Pages erreichbar. Persönliche Notizen, Häkchen und Tracker-Einträge bleiben im jeweiligen Browser und werden nirgendwohin übertragen.</footer>
 </div>
+
+<script>
+(function(){
+  var list = document.getElementById("pages");
+  var items = list ? [].slice.call(list.children) : [];
+  if (items.length < 3) return;                      // ohne Inhalte bleibt die Liste stehen
+
+  var drum   = document.getElementById("drum");
+  var cyl    = document.getElementById("cyl");
+  var detail = document.getElementById("detail");
+  var dotsEl = document.getElementById("dots");
+  var countEl= document.getElementById("count");
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)");
+
+  var n = items.length, step = 360 / n;
+  var rot = 0, index = 0, faces = [], radius = 560;
+
+  // --- Daten aus der Liste lesen: eine Quelle für Karussell und Liste ---
+  var data = items.map(function(li){
+    var h = li.querySelector("h3 a");
+    return {
+      href:  h ? h.getAttribute("href") : "#",
+      title: h ? h.textContent.trim() : "",
+      short: li.getAttribute("data-short") || (h ? h.textContent.trim() : ""),
+      group: li.getAttribute("data-group") || "",
+      desc:  (li.querySelector("p") || {}).innerHTML || "",
+      subl:  (li.querySelector(".subl") || {}).innerHTML || "",
+      meta:  (li.querySelector(".meta") || {}).textContent || "",
+      cta:   (li.querySelector(".go") || {}).textContent || "Seite öffnen",
+      ico:   (li.querySelector(".ico") || {}).innerHTML || ""
+    };
+  });
+
+  // --- Flächen bauen ---
+  data.forEach(function(it, i){
+    var a = document.createElement("a");
+    a.className = "face";
+    a.href = it.href;
+    a.setAttribute("data-i", i);
+    a.innerHTML = '<span class="fk">' + it.group + '</span>' +
+                  '<span class="fi" aria-hidden="true">' + it.ico + '</span>' +
+                  '<span class="ft">' + it.short + '</span>';
+    drum.appendChild(a);
+    faces.push(a);
+  });
+
+  var dotNodes = data.map(function(){ var d = document.createElement("i"); dotsEl.appendChild(d); return d; });
+
+  function layout(){
+    var w = faces[0].offsetWidth || 264;
+    radius = Math.round((w / 2) / Math.tan(Math.PI / n));
+    drum.style.setProperty("--r", radius + "px");
+    faces.forEach(function(f, i){
+      f.style.transform = "rotateY(" + (i * step) + "deg) translateZ(" + radius + "px)";
+    });
+  }
+
+  function norm(a){ a = a % 360; if (a > 180) a -= 360; if (a < -180) a += 360; return a; }
+
+  function paint(){
+    drum.style.setProperty("--rot", rot.toFixed(2) + "deg");
+    for (var i = 0; i < n; i++){
+      var a = Math.abs(norm(i * step + rot));
+      var vis = a < 96;
+      faces[i].style.opacity = vis ? Math.max(.18, Math.cos(a * Math.PI / 180)).toFixed(3) : "0";
+      faces[i].style.pointerEvents = vis ? "auto" : "none";
+      faces[i].classList.toggle("is-front", a < step / 2);
+      faces[i].setAttribute("tabindex", a < step / 2 ? "0" : "-1");
+    }
+  }
+
+  var swapTimer = null;
+  function render(){
+    var it = data[index];
+    countEl.textContent = (index + 1) + " / " + n;
+    dotNodes.forEach(function(d, i){ d.classList.toggle("on", i === index); });
+
+    var inner = detail.firstElementChild;
+    var html = '<p class="dk">' + it.group + '</p>' +
+               '<h2>' + it.title + '</h2>' +
+               '<p>' + it.desc + '</p>' +
+               '<div class="acts"><a class="btn" href="' + it.href + '">' + it.cta + '</a></div>' +
+               (it.subl ? '<div class="subl">' + it.subl + '</div>' : '') +
+               (it.meta ? '<div class="meta">' + it.meta + '</div>' : '');
+
+    if (reduce.matches){ inner.innerHTML = html; return; }
+    inner.classList.add("swap");
+    clearTimeout(swapTimer);
+    swapTimer = setTimeout(function(){
+      inner.innerHTML = html;
+      inner.classList.remove("swap");
+    }, 120);
+  }
+
+  function snapTo(i, animate){
+    index = ((i % n) + n) % n;
+    var target = -i * step;
+    if (animate !== false && !reduce.matches){
+      var dist = Math.abs(target - rot);
+      drum.style.transitionDuration = Math.min(520, Math.max(240, 180 + dist * 3.4)) + "ms";
+      drum.classList.add("snap");
+    } else {
+      drum.classList.remove("snap");
+    }
+    rot = target;
+    paint();
+    render();
+  }
+
+  // --- Ziehen mit Trägheit ---
+  var drag = null;
+  cyl.addEventListener("pointerdown", function(e){
+    if (e.button !== 0 && e.pointerType === "mouse") return;
+    if (drag) return;                                  // zweiter Finger wird ignoriert
+    drag = { id:e.pointerId, x:e.clientX, y:e.clientY, rot0:rot, t:performance.now(), v:0, moved:0, axis:null };
+    drum.classList.remove("snap");
+    cyl.classList.add("grabbing");
+    try { cyl.setPointerCapture(e.pointerId); } catch(_){}
+  });
+  cyl.addEventListener("pointermove", function(e){
+    if (!drag || e.pointerId !== drag.id) return;
+    var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.axis){
+      if (Math.abs(dx) < 5 && Math.abs(dy) < 5) return;
+      drag.axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+      if (drag.axis === "y"){ drag = null; cyl.classList.remove("grabbing"); return; }  // vertikal: Seite scrollen
+    }
+    e.preventDefault();
+    var degPerPx = step / (faces[0].offsetWidth || 264);
+    var next = drag.rot0 + dx * degPerPx;
+    var now  = performance.now(), dt = Math.max(1, now - drag.t);
+    drag.v = (next - rot) / dt;                        // Grad pro Millisekunde
+    drag.t = now;
+    drag.moved = Math.max(drag.moved, Math.abs(dx));
+    rot = next;
+    paint();
+  }, { passive:false });
+  function endDrag(e){
+    if (!drag || (e && e.pointerId !== drag.id)) return;
+    var v = drag.v, moved = drag.moved;
+    drag = null;
+    cyl.classList.remove("grabbing");
+    var coast = Math.max(-3, Math.min(3, v * 130 / step));      // höchstens drei Karten Nachlauf
+    var i = Math.round((-rot - coast * step) / step);
+    snapTo(i, true);
+    if (moved > 6 && cyl.dataset) cyl.dataset.dragged = "1", setTimeout(function(){ delete cyl.dataset.dragged; }, 0);
+  }
+  cyl.addEventListener("pointerup", endDrag);
+  cyl.addEventListener("pointercancel", endDrag);
+
+  // Klick: vordere Karte öffnet, hintere dreht nach vorn, nach dem Ziehen kein Sprung
+  drum.addEventListener("click", function(e){
+    var f = e.target.closest(".face");
+    if (!f) return;
+    if (cyl.dataset.dragged){ e.preventDefault(); return; }
+    var i = +f.getAttribute("data-i");
+    if (i !== index){ e.preventDefault(); snapTo(i, true); f.focus({ preventScroll:true }); }
+  });
+  drum.addEventListener("focusin", function(e){
+    var f = e.target.closest(".face");
+    if (!f) return;
+    var i = +f.getAttribute("data-i");
+    if (i !== index) snapTo(i, true);
+  });
+
+  // Tastatur
+  cyl.addEventListener("keydown", function(e){
+    var k = e.key;
+    if (k === "ArrowRight" || k === "ArrowDown"){ e.preventDefault(); snapTo(index + 1, true); focusFront(); }
+    else if (k === "ArrowLeft" || k === "ArrowUp"){ e.preventDefault(); snapTo(index - 1, true); focusFront(); }
+    else if (k === "Home"){ e.preventDefault(); snapTo(0, true); focusFront(); }
+    else if (k === "End"){ e.preventDefault(); snapTo(n - 1, true); focusFront(); }
+  });
+  function focusFront(){ faces[index].focus({ preventScroll:true }); }
+
+  // Waagerechtes Scrollen (Trackpad) dreht; senkrechtes Scrollen bleibt beim Seiteninhalt
+  var wheelLock = 0;
+  cyl.addEventListener("wheel", function(e){
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    var now = performance.now();
+    if (now - wheelLock < 170) return;
+    wheelLock = now;
+    snapTo(index + (e.deltaX > 0 ? 1 : -1), true);
+  }, { passive:false });
+
+  document.getElementById("prev").addEventListener("click", function(){ snapTo(index - 1, true); });
+  document.getElementById("next").addEventListener("click", function(){ snapTo(index + 1, true); });
+
+  var rsz;
+  addEventListener("resize", function(){ clearTimeout(rsz); rsz = setTimeout(function(){ layout(); paint(); }, 120); });
+
+  document.querySelector(".allpages").removeAttribute("open");
+  layout();
+  snapTo(0, false);
+  requestAnimationFrame(layout);                       // nach dem Laden der Schrift neu messen
+})();
+</script>
 <script src="assets/theme.js" defer></script>
 <script src="assets/motion.js" defer></script>
 </body>
