@@ -17,7 +17,7 @@ body{margin:0}
 .intro .lead{max-width:62ch;font-size:17px}
 
 /* ---------- Zylinder-Karussell ---------- */
-.stage{position:relative;margin:0 0 8px;overflow-x:clip;--face-w:264px;--face-h:148px;--persp:1150px}
+.stage{position:relative;margin:0 0 8px;overflow-x:clip;--face-w:340px;--face-h:208px;--persp:1500px}
 .stage .bg{position:absolute;inset:-10px 0 auto;height:var(--face-h);pointer-events:none;opacity:.55}
 .stage .bg svg{width:100%;height:100%}
 .cyl{position:relative;height:calc(var(--face-h) + 44px);display:grid;place-items:center;
@@ -29,19 +29,62 @@ body{margin:0}
 .drum{position:relative;width:var(--face-w);height:var(--face-h);transform-style:preserve-3d;
   transform:translateZ(calc(-1 * var(--r,560px))) rotateY(var(--rot,0deg))}
 .drum.snap{transition:transform 320ms cubic-bezier(.23,1,.32,1)}
-.face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:9px;
-  padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:var(--paper);
-  box-shadow:var(--shadow-sm);text-decoration:none;color:var(--ink);backface-visibility:hidden;
+.face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;
+  padding:22px 24px;border:1px solid var(--line);border-radius:20px;background:var(--paper);
+  box-shadow:var(--shadow-sm);text-decoration:none;color:var(--ink);backface-visibility:hidden;overflow:hidden;
+  --g:var(--sky);
   transition:border-color .18s cubic-bezier(.23,1,.32,1),box-shadow .18s cubic-bezier(.23,1,.32,1),transform .16s cubic-bezier(.23,1,.32,1)}
+.face::before{content:"";position:absolute;inset:0 0 auto;height:6px;background:var(--g)}
+.face::after{content:"";position:absolute;right:-48px;bottom:-56px;width:150px;height:150px;border-radius:50%;
+  background:var(--g);opacity:.1;pointer-events:none}
 .face:hover{text-decoration:none}
-.face .fk{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
-.face .fi{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--chip);color:var(--accent);flex:0 0 auto}
-.face .fi svg{width:19px;height:19px}
-.face .ft{font-size:18px;font-weight:600;line-height:1.2;letter-spacing:-.01em}
-.face.is-front{border-color:var(--accent);box-shadow:var(--shadow)}
-.face.is-front .fi{background:var(--accent-soft)}
+.face .fk{font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;
+  color:color-mix(in srgb,var(--g) 78%,var(--ink))}
+.face .fi{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;flex:0 0 auto;
+  background:color-mix(in srgb,var(--g) 26%,var(--paper));color:color-mix(in srgb,var(--g) 85%,var(--ink))}
+.face .fi svg{width:22px;height:22px}
+.face .ft{font-size:21px;font-weight:600;line-height:1.18;letter-spacing:-.015em}
+.face .fs{font-size:13.5px;line-height:1.4;color:var(--ink2);max-width:30ch;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.face[data-group="Finden"]{--g:var(--sky)}
+.face[data-group="Orientieren"]{--g:var(--mango)}
+.face[data-group="Bewerben"]{--g:var(--coral)}
+.face[data-group="Umziehen"]{--g:var(--leaf)}
+.face.is-front{border-color:color-mix(in srgb,var(--g) 55%,var(--line));box-shadow:var(--shadow)}
+.face.is-front::after{opacity:.16}
 .face:active{transform:scale(.985)}
-.face:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.face:focus-visible{outline:2px solid var(--g);outline-offset:3px}
+
+/* ---------- Suche ---------- */
+.search-wrap{position:relative;max-width:620px;margin:0 0 28px;z-index:30}
+.search-box{display:flex;align-items:center;gap:10px;padding:11px 14px;background:var(--paper);
+  border:1.5px solid var(--line);border-radius:14px;box-shadow:var(--shadow-sm);
+  transition:border-color .16s cubic-bezier(.23,1,.32,1),box-shadow .16s cubic-bezier(.23,1,.32,1)}
+.search-box:focus-within{border-color:var(--sky);box-shadow:0 0 0 4px color-mix(in srgb,var(--sky) 24%,transparent)}
+.search-box > svg{width:19px;height:19px;flex:0 0 auto;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.search-box input{flex:1;min-width:0;border:0;background:none;color:var(--ink);font-size:16px;padding:1px 0;outline:none}
+.search-box input::placeholder{color:var(--ink3)}
+.search-box input::-webkit-search-cancel-button{display:none}
+.search-box .clr{flex:0 0 auto;width:26px;height:26px;border:0;border-radius:8px;background:var(--chip);color:var(--ink2);
+  font-size:16px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.search-box .clr:hover{background:var(--coral-soft);color:var(--coral-ink)}
+.results{position:absolute;top:calc(100% + 8px);left:0;right:0;background:var(--paper);border:1px solid var(--line);
+  border-radius:16px;box-shadow:var(--shadow);overflow:hidden;max-height:min(58vh,440px);overflow-y:auto}
+.results .r{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:center;
+  padding:11px 14px;text-decoration:none;color:var(--ink);border-left:3px solid transparent}
+.results .r + .r{border-top:1px solid var(--line2)}
+.results .r .rd{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+  background:color-mix(in srgb,var(--g,var(--sky)) 20%,var(--paper));color:var(--g,var(--sky))}
+.results .r .rd svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.results .r .rt{display:block;font-size:15px;font-weight:600;line-height:1.25}
+.results .r .rs{display:block;font-size:12.5px;color:var(--ink3);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.results .r mark{background:color-mix(in srgb,var(--mango) 48%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.results .r.on,.results .r:hover{background:color-mix(in srgb,var(--g,var(--sky)) 10%,transparent);
+  border-left-color:var(--g,var(--sky));text-decoration:none}
+.results .none{padding:16px;font-size:14.5px;color:var(--ink2)}
+.results .none a{font-weight:600}
+.results .hd{padding:9px 14px 5px;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--ink3);background:var(--bg)}
 
 .cyl-ctrl{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 22px}
 .cyl-ctrl button{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);
@@ -55,9 +98,15 @@ body{margin:0}
 .dots i.on{background:var(--accent);transform:scale(1.5)}
 
 /* ---------- Detailtafel ---------- */
-.detail{border:1px solid var(--line);border-radius:18px;background:var(--paper);box-shadow:var(--shadow-sm);
-  padding:26px 28px;min-height:188px}
-.detail .dk{font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+.detail{position:relative;border:1px solid var(--line);border-radius:18px;background:var(--paper);box-shadow:var(--shadow-sm);
+  padding:26px 28px;min-height:188px;overflow:hidden;--g:var(--sky)}
+.detail::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--g)}
+.detail[data-group="Finden"]{--g:var(--sky)}
+.detail[data-group="Orientieren"]{--g:var(--mango)}
+.detail[data-group="Bewerben"]{--g:var(--coral)}
+.detail[data-group="Umziehen"]{--g:var(--leaf)}
+.detail .dk{font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  color:color-mix(in srgb,var(--g) 78%,var(--ink));margin:0 0 6px}
 .detail h2{margin:0;font-size:23px}
 .detail p{margin:9px 0 0;color:var(--ink2);max-width:66ch}
 .detail .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
@@ -95,14 +144,16 @@ footer{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-si
   .cyl-ctrl button:hover{border-color:var(--ink3)}
 }
 @media (max-width:860px){
-  .stage{--face-w:218px;--face-h:138px;--persp:900px}
+  .stage{--face-w:286px;--face-h:188px;--persp:1150px}
   .detail{padding:22px 20px}
 }
 @media (max-width:560px){
-  .stage{--face-w:180px;--face-h:128px;--persp:720px}
-  .face{padding:14px 15px;gap:7px;border-radius:14px}
-  .face .ft{font-size:16px}
-  .face .fi{width:34px;height:34px}
+  .stage{--face-w:244px;--face-h:172px;--persp:900px}
+  .face{padding:17px 18px;gap:8px;border-radius:17px}
+  .face .ft{font-size:18.5px}
+  .face .fi{width:38px;height:38px}
+  .face .fi svg{width:19px;height:19px}
+  .face .fs{font-size:12.5px;-webkit-line-clamp:2}
   .detail h2{font-size:20px}
   #pages > li{grid-template-columns:36px minmax(0,1fr);gap:12px}
   .ico{width:36px;height:36px}
@@ -121,6 +172,18 @@ footer{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-si
     <h1>Medizintechnik-Jobs</h1>
     <p class="lead">Alles für den Berufseinstieg in der Medizintechnik an einem Ort: offene Stellen und Zielfirmen, das eigene Netzwerk, Vorbereitung auf Bewerbung und Gespräch und die Frage, wo man danach wohnt.</p>
   </header>
+
+  <div class="search-wrap">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      <input id="search" type="search" autocomplete="off" spellcheck="false"
+             placeholder="Stichwort suchen – Gehalt, MDR, Kaution, Roche …"
+             aria-label="Seiten und Abschnitte nach Stichwort durchsuchen"
+             role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list">
+      <button type="button" class="clr" id="clear" hidden aria-label="Suche leeren">&times;</button>
+    </div>
+    <div class="results" id="results" role="listbox" aria-label="Suchergebnisse" hidden></div>
+  </div>
 
   <div class="stage">
     <div class="bg" aria-hidden="true">
@@ -149,7 +212,7 @@ footer{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-si
     <summary>Alle Seiten als Liste</summary>
     <ul id="pages">
 
-      <li data-short="Stellenkarte" data-group="Finden">
+      <li data-keys="stellen jobs stellenangebote offene stellen anzeigen vakanzen karte zielfirmen arbeitgeber firmen entwicklung konstruktion r&d forschung test verifikation qualität qm regulatory ra projektmanagement produktion applikation trainee filter region baden-württemberg bayern schweiz österreich roche siemens healthineers novartis fraunhofer max-planck medmix haselmeier einstieg berufseinsteiger" data-short="Stellenkarte" data-group="Finden">
         <div class="ico" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></div>
         <div>
           <h3><a href="index.html">Stellenkarte</a></h3>
@@ -160,7 +223,7 @@ footer{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-si
         <a class="btn go" href="index.html">Stellenkarte öffnen</a>
       </li>
 
-      <li data-short="Netzwerk" data-group="Finden">
+      <li data-keys="linkedin kontakte alumni alumnigruppe mindmap netzwerk firmen empfehlung beziehungen ansprechpartner kommilitonen referral vitamin b wer arbeitet wo" data-short="Netzwerk" data-group="Finden">
         <div class="ico" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="5" r="2"/><circle cx="19.5" cy="5" r="2"/><circle cx="4.5" cy="19" r="2"/><circle cx="19.5" cy="19" r="2"/><path d="M6.2 6.3 9.8 10M17.8 6.3 14.2 10M6.2 17.7l3.6-3.7M17.8 17.7l-3.6-3.7"/></svg></div>
         <div>
           <h3><a href="netzwerk/">Netzwerk nach Firmen</a></h3>
@@ -171,7 +234,7 @@ footer{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-si
         <a class="btn sec go" href="netzwerk/">Netzwerk öffnen</a>
       </li>
 
-      <li data-short="MEDICA" data-group="Finden">
+      <li data-keys="messe messen aussteller düsseldorf medica ausstellerverzeichnis praktikum ausland singapur taiwan indonesien zypern messekontakte stand" data-short="MEDICA" data-group="Finden">
         <div class="ico" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3M3 12h18M12 12v3"/></svg></div>
         <div>
           <h3><a href="medica/">MEDICA 2026</a></h3>
@@ -182,7 +245,7 @@ footer{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-si
         <a class="btn sec go" href="medica/">Aussteller ansehen</a>
       </li>
 
-      <li data-short="Reflexion" data-group="Orientieren">
+      <li data-keys="profil stärken schwächen werte interessen kompetenzen selbstreflexion profiling zielrichtung einstiegstitel abgleich stellenanzeige motivation was passt zu mir notizen" data-short="Reflexion" data-group="Orientieren">
         <div class="ico" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8.5 11l2 2 3.5-4"/></svg></div>
         <div>
           <h3><a href="reflexion/">Reflexion und Profil</a></h3>
@@ -192,7 +255,7 @@ footer{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-si
         <a class="btn sec go" href="reflexion/">Reflexion starten</a>
       </li>
 
-      <li data-short="Karriere" data-group="Orientieren">
+      <li data-keys="gehalt gehälter einstiegsgehalt verdienst lohn laufbahn fachlaufbahn projektlaufbahn führung aufstieg berufsjahre karriereweg entwicklungspfad deutschland schweiz österreich" data-short="Karriere" data-group="Orientieren">
         <div class="ico" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h4v-5H4zM10 20h4V10h-4zM16 20h4V4h-4z"/></svg></div>
         <div>
           <h3><a href="karriere/">Karriere in der Medizintechnik</a></h3>
@@ -203,7 +266,7 @@ footer{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-si
         <a class="btn sec go" href="karriere/">Recherche lesen</a>
       </li>
 
-      <li data-short="KI &amp; Jobmarkt" data-group="Orientieren">
+      <li data-keys="ki künstliche intelligenz jobmarkt arbeitsmarkt automatisierung berufseinstieg studien zukunft robuste tätigkeiten hebel videos chatgpt prompts" data-short="KI &amp; Jobmarkt" data-group="Orientieren">
         <div class="ico" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9.5" cy="10.5" r="1.3"/><circle cx="14.5" cy="10.5" r="1.3"/><path d="M9 15h6"/><path d="M12 4V2M2 12h2M20 12h2"/></svg></div>
         <div>
           <h3><a href="ki/">KI und der Jobmarkt</a></h3>
@@ -214,7 +277,7 @@ footer{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-si
         <a class="btn sec go" href="ki/">Recherche lesen</a>
       </li>
 
-      <li data-short="Beratung" data-group="Orientieren">
+      <li data-keys="beratung career service uni stuttgart arbeitsagentur hochschulteam bewerbungscheck coaching studienberatung psychosoziale beratung vde dgbmt termin kostenlos" data-short="Beratung" data-group="Orientieren">
         <div class="ico" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div>
         <div>
           <h3><a href="beratung/">Beratungsangebote</a></h3>
@@ -225,7 +288,7 @@ footer{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-si
         <a class="btn sec go" href="beratung/">Angebote ansehen</a>
       </li>
 
-      <li data-short="Tracker" data-group="Bewerben">
+      <li data-keys="bewerbungen tracker nachfassen nachhaken status absage zusage termine fristen csv export übersicht bewerbungsstand wer hat sich gemeldet erinnerung wiedervorlage" data-short="Tracker" data-group="Bewerben">
         <div class="ico" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 2v4M16 2v4M4 10h16M8 14l2 2 4-4"/></svg></div>
         <div>
           <h3><a href="tracker/">Bewerbungs-Tracker</a></h3>
@@ -235,7 +298,7 @@ footer{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-si
         <a class="btn sec go" href="tracker/">Tracker öffnen</a>
       </li>
 
-      <li data-short="Normen" data-group="Bewerben">
+      <li data-keys="mdr ivdr iso 13485 iso 14971 iec 62304 iec 60601 iec 62366 iso 10993 iso 42001 ki-verordnung normen regulatorik zulassung risikomanagement usability biokompatibilität software lernblatt karteikarten fristen" data-short="Normen" data-group="Bewerben">
         <div class="ico" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></div>
         <div>
           <h3><a href="normen/">Normen und Regulatorik</a></h3>
@@ -246,7 +309,7 @@ footer{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-si
         <a class="btn sec go" href="normen/">Lernblatt öffnen</a>
       </li>
 
-      <li data-short="Unterlagen" data-group="Bewerben">
+      <li data-keys="lebenslauf cv anschreiben bewerbungsmappe motivationsschreiben deckblatt zeugnisse floskeln formulierungen einstiegssatz schlusssatz werkstatt endkontrolle stellenanzeige lesen" data-short="Unterlagen" data-group="Bewerben">
         <div class="ico" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M8.5 13h7M8.5 17h5"/></svg></div>
         <div>
           <h3><a href="unterlagen/">Bewerbungsunterlagen</a></h3>
@@ -257,7 +320,7 @@ footer{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-si
         <a class="btn sec go" href="unterlagen/">Unterlagen vorbereiten</a>
       </li>
 
-      <li data-short="Interview" data-group="Bewerben">
+      <li data-keys="vorstellungsgespräch interview jobinterview fragen antworten gehaltswunsch gehaltsverhandlung assessment center case study rückfragen quiz fragen-trainer partnerübung körpersprache selbstvorstellung" data-short="Interview" data-group="Bewerben">
         <div class="ico" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3M8 21h8"/></svg></div>
         <div>
           <h3><a href="interview/">Interviewtraining</a></h3>
@@ -268,7 +331,7 @@ footer{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-si
         <a class="btn sec go" href="interview/">Training starten</a>
       </li>
 
-      <li data-short="Zielstädte" data-group="Umziehen">
+      <li data-keys="städte stadt vergleich miete mietpreis einwohner sonnenstunden nahverkehr öpnv umkreis münchen nürnberg erlangen zürich basel wien innsbruck stuttgart freiburg heidelberg umzug lebensqualität street view" data-short="Zielstädte" data-group="Umziehen">
         <div class="ico" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l4-3v14M9 21V4l6 3v14M15 21V11l4 2v8"/></svg></div>
         <div>
           <h3><a href="staedte/">Zielstädte</a></h3>
@@ -279,7 +342,7 @@ footer{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-si
         <a class="btn sec go" href="staedte/">Städte vergleichen</a>
       </li>
 
-      <li data-short="Wohnen" data-group="Umziehen">
+      <li data-keys="wohnung wohnungssuche miete kaution makler besichtigung schufa selbstauskunft budget rechner umzug wg mietvertrag plattformen immobilienscout nebenkosten zimmer wohnungsmarkt warmmiete kaltmiete einzug mietkaution bürgschaft" data-short="Wohnen" data-group="Umziehen">
         <div class="ico" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><circle cx="12" cy="14" r="2.2"/><path d="m13.6 15.6 2.4 2.4"/></svg></div>
         <div>
           <h3><a href="wohnen/">Wohnungssuche</a></h3>
@@ -290,7 +353,7 @@ footer{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-si
         <a class="btn sec go" href="wohnen/">Leitfaden öffnen</a>
       </li>
 
-      <li data-short="Grenzgänger" data-group="Umziehen">
+      <li data-keys="grenzgänger grenzgaenger schweiz österreich pendeln pendlerregel steuern quellensteuer bewilligung g-bewilligung krankenversicherung sozialversicherung netto nettolohn vergleich auswandern 20 prozent fahrplan" data-short="Grenzgänger" data-group="Umziehen">
         <div class="ico" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 7h4l-2 4 2 4H5"/><path d="M19 7h-4l2 4-2 4h4"/></svg></div>
         <div>
           <h3><a href="grenzgaenger/">Grenzgänger und Auswandern</a></h3>
@@ -323,19 +386,31 @@ footer{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-si
   var n = items.length, step = 360 / n;
   var rot = 0, index = 0, faces = [], radius = 560;
 
-  // --- Daten aus der Liste lesen: eine Quelle für Karussell und Liste ---
+  // --- Daten aus der Liste lesen: eine Quelle für Karussell, Suche und Liste ---
+  function teaser(txt){
+    txt = (txt || "").replace(/\s+/g, " ").trim();
+    if (txt.length <= 86) return txt;
+    var cut = txt.slice(0, 86);
+    return cut.slice(0, Math.max(cut.lastIndexOf(" "), 60)) + " …";
+  }
   var data = items.map(function(li){
-    var h = li.querySelector("h3 a");
+    var h = li.querySelector("h3 a"), pEl = li.querySelector("p");
     return {
       href:  h ? h.getAttribute("href") : "#",
       title: h ? h.textContent.trim() : "",
       short: li.getAttribute("data-short") || (h ? h.textContent.trim() : ""),
       group: li.getAttribute("data-group") || "",
-      desc:  (li.querySelector("p") || {}).innerHTML || "",
+      keys:  li.getAttribute("data-keys") || "",
+      desc:  pEl ? pEl.innerHTML : "",
+      text:  pEl ? pEl.textContent : "",
       subl:  (li.querySelector(".subl") || {}).innerHTML || "",
       meta:  (li.querySelector(".meta") || {}).textContent || "",
       cta:   (li.querySelector(".go") || {}).textContent || "Seite öffnen",
-      ico:   (li.querySelector(".ico") || {}).innerHTML || ""
+      ico:   (li.querySelector(".ico") || {}).innerHTML || "",
+      subs:  [].slice.call(li.querySelectorAll(".subl a")).map(function(a){
+               return { label:a.textContent.trim(), href:a.getAttribute("href"),
+                        ext:a.hasAttribute("target") };
+             })
     };
   });
 
@@ -345,9 +420,11 @@ footer{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-si
     a.className = "face";
     a.href = it.href;
     a.setAttribute("data-i", i);
+    a.setAttribute("data-group", it.group);
     a.innerHTML = '<span class="fk">' + it.group + '</span>' +
                   '<span class="fi" aria-hidden="true">' + it.ico + '</span>' +
-                  '<span class="ft">' + it.short + '</span>';
+                  '<span class="ft">' + it.short + '</span>' +
+                  '<span class="fs">' + teaser(it.text) + '</span>';
     drum.appendChild(a);
     faces.push(a);
   });
@@ -380,6 +457,7 @@ footer{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-si
   var swapTimer = null;
   function render(){
     var it = data[index];
+    detail.setAttribute('data-group', it.group);
     countEl.textContent = (index + 1) + " / " + n;
     dotNodes.forEach(function(d, i){ d.classList.toggle("on", i === index); });
 
@@ -498,6 +576,140 @@ footer{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-si
   var rsz;
   addEventListener("resize", function(){ clearTimeout(rsz); rsz = setTimeout(function(){ layout(); paint(); }, 120); });
 
+  // ================= Stichwortsuche =================
+  var inp = document.getElementById("search");
+  var box = document.getElementById("results");
+  var clr = document.getElementById("clear");
+
+  function fold(s){
+    return (s || "").toLowerCase()
+      .replace(/ä/g,"a").replace(/ö/g,"o").replace(/ü/g,"u").replace(/ß/g,"ss")
+      .replace(/&amp;/g,"&").replace(/[^a-z0-9&]+/g," ").trim();
+  }
+
+  // Index: die 14 Seiten plus ihre Unterabschnitte
+  var idx = [];
+  data.forEach(function(it, i){
+    idx.push({ kind:"page", i:i, title:it.title, sub:it.group, href:it.href, group:it.group,
+               ico:it.ico, snippet:teaser(it.text),
+               hay:{ t:fold(it.title + " " + it.short), k:fold(it.keys), d:fold(it.text), g:fold(it.group) } });
+    it.subs.forEach(function(s){
+      if (s.ext) return;                               // externe Links nicht in die Suche
+      idx.push({ kind:"sec", i:i, title:s.label, sub:it.title, href:s.href, group:it.group,
+                 ico:it.ico, snippet:"Abschnitt in " + it.title,
+                 hay:{ t:fold(s.label), k:fold(it.keys), d:fold(it.text), g:fold(it.group) } });
+    });
+  });
+
+  function score(e, toks){
+    var total = 0;
+    // Abschnitte nur zeigen, wenn die Überschrift selbst trifft – sonst genügt die Seite
+    if (e.kind === "sec" && !toks.some(function(q){ return e.hay.t.indexOf(q) > -1; })) return 0;
+    for (var i = 0; i < toks.length; i++){
+      var q = toks[i], s = 0;
+      if (e.hay.t.indexOf(q) === 0) s = 14;
+      else if (e.hay.t.indexOf(q) > -1) s = 10;
+      else if ((" " + e.hay.k).indexOf(" " + q) > -1) s = 7;
+      else if (e.hay.k.indexOf(q) > -1) s = 5;
+      else if (e.hay.g.indexOf(q) > -1) s = 4;
+      else if (e.hay.d.indexOf(q) > -1) s = 3;
+      else return 0;                                   // jedes Wort muss treffen
+      total += s;
+    }
+    return total + (e.kind === "page" ? 1.5 : 0);
+  }
+
+  function mark(txt, toks){
+    var out = txt.replace(/[<>&]/g, function(c){ return {"<":"&lt;",">":"&gt;","&":"&amp;"}[c]; });
+    toks.forEach(function(q){
+      if (q.length < 2) return;
+      var re = new RegExp("(" + q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&") + ")", "ig");
+      out = out.replace(re, "<mark>$1</mark>");
+    });
+    return out;
+  }
+
+  var hits = [], active = -1;
+
+  function closeResults(){
+    box.hidden = true; box.innerHTML = ""; hits = []; active = -1;
+    inp.setAttribute("aria-expanded","false");
+  }
+
+  function runSearch(){
+    var raw = inp.value.trim();
+    clr.hidden = !raw;
+    if (!raw){ closeResults(); return; }
+    var toks = fold(raw).split(" ").filter(Boolean);
+    if (!toks.length){ closeResults(); return; }
+
+    hits = idx.map(function(e){ return { e:e, s:score(e, toks) }; })
+              .filter(function(h){ return h.s > 0; })
+              .sort(function(a,b){ return b.s - a.s; })
+              .slice(0, 8).map(function(h){ return h.e; });
+
+    if (!hits.length){
+      box.innerHTML = '<div class="none">Keine Seite zu <b>' + mark(raw, []) + '</b>. ' +
+        'Vielleicht steckt es in den Stellen: <a href="index.html?q=' + encodeURIComponent(raw) +
+        '">in der Stellenkarte nach „' + mark(raw, []) + '“ suchen</a>.</div>';
+    } else {
+      box.innerHTML = hits.map(function(e, n){
+        return '<a class="r" href="' + e.href + '" role="option" data-n="' + n + '" data-group="' + e.group + '">' +
+               '<span class="rd" aria-hidden="true">' + e.ico + '</span>' +
+               '<span><span class="rt">' + mark(e.title, toks) + '</span>' +
+               '<span class="rs">' + (e.kind === "sec" ? "↳ " : "") + mark(e.sub, toks) + '</span></span></a>';
+      }).join("") +
+      '<a class="r" href="index.html?q=' + encodeURIComponent(raw) + '" role="option" data-n="' + hits.length + '" data-group="Finden">' +
+      '<span class="rd" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></span>' +
+      '<span><span class="rt">In der Stellenkarte suchen</span>' +
+      '<span class="rs">Stellen und Firmen zu „' + mark(raw, []) + '“</span></span></a>';
+      hits.push({ kind:"map", i:-1, href:"index.html?q=" + encodeURIComponent(raw) });
+    }
+    box.hidden = false;
+    inp.setAttribute("aria-expanded","true");
+    setActive(hits.length ? 0 : -1);
+  }
+
+  function setActive(n){
+    active = n;
+    [].slice.call(box.querySelectorAll(".r")).forEach(function(el, k){
+      var on = k === n;
+      el.classList.toggle("on", on);
+      el.setAttribute("aria-selected", on ? "true" : "false");
+      if (on) el.scrollIntoView({ block:"nearest" });
+    });
+    var h = hits[n];
+    if (h && h.i >= 0 && h.i !== index) snapTo(h.i, true);   // Zylinder dreht mit
+  }
+
+  var sTimer = null;
+  inp.addEventListener("input", function(){ clr.hidden = !inp.value.trim(); clearTimeout(sTimer); sTimer = setTimeout(runSearch, 110); });
+  inp.addEventListener("focus", function(){ if (inp.value.trim() && box.hidden) runSearch(); });
+  inp.addEventListener("keydown", function(e){
+    if (e.key === "Escape"){ inp.value = ""; closeResults(); clr.hidden = true; inp.blur(); return; }
+    if (box.hidden || !hits.length) return;
+    if (e.key === "ArrowDown"){ e.preventDefault(); setActive((active + 1) % hits.length); }
+    else if (e.key === "ArrowUp"){ e.preventDefault(); setActive((active - 1 + hits.length) % hits.length); }
+    else if (e.key === "Enter"){
+      var el = box.querySelector('.r[data-n="' + active + '"]');
+      if (el){ e.preventDefault(); location.href = el.getAttribute("href"); }
+    }
+  });
+  box.addEventListener("mousemove", function(e){
+    var r = e.target.closest(".r");
+    if (r) setActive(+r.getAttribute("data-n"));
+  });
+  clr.addEventListener("click", function(){ inp.value = ""; closeResults(); clr.hidden = true; inp.focus(); });
+  document.addEventListener("click", function(e){
+    if (!e.target.closest(".search-wrap")) closeResults();
+  });
+  addEventListener("keydown", function(e){
+    if (e.key === "/" && document.activeElement !== inp && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)){
+      e.preventDefault(); inp.focus(); inp.select();
+    }
+  });
+
+  clr.hidden = !inp.value.trim();
   document.querySelector(".allpages").removeAttribute("open");
   layout();
   snapTo(0, false);

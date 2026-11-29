@@ -1,15 +1,15 @@
 /* Gemeinsames Erscheinungsbild aller Seiten von Medizintechnik-Jobs.
    Wird als letzte Stilquelle geladen und gleicht Farben, Schrift und Bausteine an die Stellenkarte an.
-   Farbschema: Petrol #0B6E79 · Schiefer #13262E · Koralle #E8794F */
+   Farbschema: Petrol #00757E · Schiefer #17313A · Koralle #FF562C */
 @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap");
 
 :root{
-  --bg:#F4F7F8; --paper:#FFFFFF; --panel:#FFFFFF; --ink:#13262E; --text:#13262E; --ink2:#4A5E66; --muted:#4A5E66; --ink3:#6C8088;
-  --line:#D6E0E3; --line2:#E6EDEF; --chip:#EDF2F4; --hover:#F0F5F6;
-  --accent:#0B6E79; --accent2:#0B6E79; --accent-ink:#FFFFFF; --accent-soft:#DDEFF1;
-  --coral:#E8794F; --coral-ink:#A9431D; --coral-soft:#FBE7DE;
-  --shadow-sm:0 1px 2px rgba(19,38,46,.06),0 2px 8px rgba(19,38,46,.04);
-  --shadow:0 2px 6px rgba(19,38,46,.08),0 12px 32px rgba(19,38,46,.12);
+  --bg:#FFF6EC; --paper:#FFFFFF; --panel:#FFFFFF; --ink:#17313A; --text:#17313A; --ink2:#4C6670; --muted:#4C6670; --ink3:#7A939C;
+  --line:#F0D9C4; --line2:#FBE8D9; --chip:#CFF2F1; --hover:#FFF0DE;
+  --accent:#00757E; --accent2:#00757E; --accent-ink:#FFFFFF; --accent-soft:#BCEFEE;
+  --coral:#FF562C; --coral-ink:#B8340E; --coral-soft:#FFE0D4;
+  --shadow-sm:0 1px 2px rgba(92,45,12,.06),0 2px 8px rgba(92,45,12,.04);
+  --shadow:0 2px 6px rgba(92,45,12,.08),0 12px 32px rgba(92,45,12,.12);
   --sans:"IBM Plex Sans",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
   --ease:cubic-bezier(.16,1,.3,1);
@@ -17,19 +17,19 @@
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#0A1418; --paper:#13232A; --panel:#13232A; --ink:#E5EFF1; --text:#E5EFF1; --ink2:#A3B7BD; --muted:#A3B7BD; --ink3:#7F959C;
-    --line:#24363D; --line2:#1C2D33; --chip:#1A2C33; --hover:#172A31;
-    --accent:#5CC4CF; --accent2:#5CC4CF; --accent-ink:#0A1A1F; --accent-soft:#163A40;
-    --coral:#F09A74; --coral-ink:#F5AE8E; --coral-soft:#3A2219;
+    --bg:#0B2229; --paper:#10303A; --panel:#10303A; --ink:#EAF7F6; --text:#EAF7F6; --ink2:#A8C6CB; --muted:#A8C6CB; --ink3:#86AAB1;
+    --line:#1F4A56; --line2:#183C47; --chip:#16424C; --hover:#16404A;
+    --accent:#3ADDE2; --accent2:#3ADDE2; --accent-ink:#06242A; --accent-soft:#114A52;
+    --coral:#FF8A66; --coral-ink:#FFB69B; --coral-soft:#44190E;
     --shadow-sm:0 1px 2px rgba(0,0,0,.35); --shadow:0 2px 6px rgba(0,0,0,.35),0 12px 32px rgba(0,0,0,.45);
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0A1418; --paper:#13232A; --panel:#13232A; --ink:#E5EFF1; --text:#E5EFF1; --ink2:#A3B7BD; --muted:#A3B7BD; --ink3:#7F959C;
-  --line:#24363D; --line2:#1C2D33; --chip:#1A2C33; --hover:#172A31;
-  --accent:#5CC4CF; --accent2:#5CC4CF; --accent-ink:#0A1A1F; --accent-soft:#163A40;
-  --coral:#F09A74; --coral-ink:#F5AE8E; --coral-soft:#3A2219;
+  --bg:#0B2229; --paper:#10303A; --panel:#10303A; --ink:#EAF7F6; --text:#EAF7F6; --ink2:#A8C6CB; --muted:#A8C6CB; --ink3:#86AAB1;
+  --line:#1F4A56; --line2:#183C47; --chip:#16424C; --hover:#16404A;
+  --accent:#3ADDE2; --accent2:#3ADDE2; --accent-ink:#06242A; --accent-soft:#114A52;
+  --coral:#FF8A66; --coral-ink:#FFB69B; --coral-soft:#44190E;
   color-scheme:dark;
 }
 
@@ -124,3 +124,72 @@ footer{color:var(--ink3)}
 /* Inhaltsverzeichnis als Liste (Karriere) */
 .toc ol a{background:none;border:0;padding:0;border-radius:0;font-weight:400;font-size:15px;color:var(--accent)}
 .toc ol a:hover{text-decoration:underline}
+
+/* ===========================================================
+   Dopamin-Ebene – Palette aus dem Referenzbild:
+   Türkis #06B7BD · Mango #FFA233 · Koralle #FF562C
+   Pfirsich #FFBA89 · Blattgrün #276D25
+   =========================================================== */
+:root{
+  --sky:#06B7BD; --sky-soft:#CFF2F1;
+  --mango:#FFA233; --mango-soft:#FFE6C4; --mango-ink:#8A4E00;
+  --peach:#FFBA89; --peach-soft:#FFEADC;
+  --leaf:#2F8F3E; --leaf-soft:#D8F2D9;
+  --btn-ink:#3A1205;
+  --joy-1:var(--sky); --joy-2:var(--mango); --joy-3:var(--coral); --joy-4:var(--leaf);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --sky:#3ADDE2; --sky-soft:#16424C;
+    --mango:#FFB45C; --mango-soft:#4A3010; --mango-ink:#FFCB8D;
+    --peach:#FFC9A3; --peach-soft:#432518;
+    --leaf:#5FD070; --leaf-soft:#153A1B;
+    --btn-ink:#2A0C02;
+  }
+}
+:root[data-theme="dark"]{
+  --sky:#3ADDE2; --sky-soft:#16424C;
+  --mango:#FFB45C; --mango-soft:#4A3010; --mango-ink:#FFCB8D;
+  --peach:#FFC9A3; --peach-soft:#432518;
+  --leaf:#5FD070; --leaf-soft:#153A1B;
+  --btn-ink:#2A0C02;
+}
+
+/* Fröhlicher Seitenhintergrund: zwei sehr weiche Farbwolken statt flachem Grau */
+body{
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(60rem 32rem at 8% -8%, color-mix(in srgb,var(--sky) 20%,transparent), transparent 70%),
+    radial-gradient(52rem 30rem at 100% 2%, color-mix(in srgb,var(--mango) 24%,transparent), transparent 68%);
+  background-attachment:fixed;background-repeat:no-repeat;
+}
+::selection{background:var(--mango);color:var(--btn-ink)}
+
+/* Hauptknopf: Mango-Koralle-Verlauf mit dunkler Schrift – überall sichtbar,
+   höhere Spezifität als die Regeln einzelner Seiten */
+a.btn,button.btn,.btn{
+  background:linear-gradient(135deg,var(--mango),var(--coral));
+  color:var(--btn-ink);border:1px solid transparent;font-weight:600;
+  box-shadow:0 1px 2px rgba(92,45,12,.14)
+}
+a.btn:hover,button.btn:hover,.btn:hover{filter:saturate(1.12) brightness(1.05)}
+a.btn.sec,button.btn.sec,.btn.sec{
+  background:var(--paper);color:var(--ink);border-color:var(--line);box-shadow:none;font-weight:500
+}
+a.btn.sec:hover,button.btn.sec:hover,.btn.sec:hover{
+  border-color:var(--sky);background:color-mix(in srgb,var(--sky) 12%,var(--paper))
+}
+
+/* Flächen bunt statt grau */
+.ico,.fi{background:var(--sky-soft);color:var(--accent)}
+.toc a:hover,.chipbtn:hover{border-color:var(--sky);background:color-mix(in srgb,var(--sky) 10%,var(--paper))}
+.chipbtn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.note{background:var(--mango-soft);color:var(--ink2)}
+.box.warn{background:var(--coral-soft);border-color:color-mix(in srgb,var(--coral) 45%,var(--line))}
+.kpi{background:var(--paper);border-color:var(--line)}
+.kpi b,.card .big{color:var(--accent)}
+h2 .n{color:var(--coral)}
+.steps>li::before{background:linear-gradient(135deg,var(--mango),var(--coral));color:var(--btn-ink)}
+tbody tr:hover{background:color-mix(in srgb,var(--sky) 8%,transparent)}
+input:focus,select:focus,textarea:focus{border-color:var(--sky);box-shadow:0 0 0 3px color-mix(in srgb,var(--sky) 28%,transparent)}
+:focus-visible{outline-color:var(--coral)}

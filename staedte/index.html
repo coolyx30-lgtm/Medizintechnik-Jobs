@@ -8,9 +8,9 @@
 <meta name="description" content="Zielstädte der Stellenkarte im Vergleich: Einwohner, Mieten, Sonnenstunden, Nahverkehr, Street View und Stadtbilder.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
-:root{--bg:#F2F6F7;--paper:#FFFFFF;--ink:#13262E;--ink2:#51656D;--line:#DCE5E8;--chip:#E9F0F2;--accent:#0B6E79;--accent2:#C4532E;--hi:#E8794F;--de:#0B6E79;--ch:#C4532E;--at:#3B5998}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0D191E;--paper:#14242A;--ink:#E5EFF1;--ink2:#9AB0B7;--line:#25373E;--chip:#1B2D34;--accent:#4FC0CC;--accent2:#F09A74;--hi:#F09A74;--de:#4FC0CC;--ch:#F09A74;--at:#8FA8E0}}
-:root[data-theme="dark"]{--bg:#0D191E;--paper:#14242A;--ink:#E5EFF1;--ink2:#9AB0B7;--line:#25373E;--chip:#1B2D34;--accent:#4FC0CC;--accent2:#F09A74;--hi:#F09A74;--de:#4FC0CC;--ch:#F09A74;--at:#8FA8E0}
+:root{--bg:#F2F6F7;--paper:#FFFFFF;--ink:#17313A;--ink2:#51656D;--line:#DCE5E8;--chip:#E9F0F2;--accent:#00757E;--accent2:#C4532E;--hi:#FF562C;--de:#00757E;--ch:#C4532E;--at:#3B5998}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0D191E;--paper:#14242A;--ink:#EAF7F6;--ink2:#9AB0B7;--line:#25373E;--chip:#1B2D34;--accent:#4FC0CC;--accent2:#FF8A66;--hi:#FF8A66;--de:#4FC0CC;--ch:#FF8A66;--at:#8FA8E0}}
+:root[data-theme="dark"]{--bg:#0D191E;--paper:#14242A;--ink:#EAF7F6;--ink2:#9AB0B7;--line:#25373E;--chip:#1B2D34;--accent:#4FC0CC;--accent2:#FF8A66;--hi:#FF8A66;--de:#4FC0CC;--ch:#FF8A66;--at:#8FA8E0}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 .wrap{max-width:1120px;margin:0 auto;padding:28px 16px 64px}
@@ -240,7 +240,7 @@ var DATA = {"cities": [{"id": "muenchen", "name": "München", "land": "DE", "reg
     document.getElementById("map").innerHTML = "";
     map = L.map("map", {scrollWheelZoom:false}).setView([48.2, 10.6], 6);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:19, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende'}).addTo(map);
-    var col = {DE:getComputedStyle(document.documentElement).getPropertyValue("--de").trim()||"#0B6E79", CH:getComputedStyle(document.documentElement).getPropertyValue("--ch").trim()||"#C4532E", AT:getComputedStyle(document.documentElement).getPropertyValue("--at").trim()||"#3B5998"};
+    var col = {DE:getComputedStyle(document.documentElement).getPropertyValue("--de").trim()||"#00757E", CH:getComputedStyle(document.documentElement).getPropertyValue("--ch").trim()||"#C4532E", AT:getComputedStyle(document.documentElement).getPropertyValue("--at").trim()||"#3B5998"};
     C.forEach(function(c){
       var r = 7 + Math.min(14, c.jobs*1.2);
       var m = L.circleMarker([c.lat,c.lng], {radius:r, color:"#fff", weight:2, fillColor:col[c.land], fillOpacity:.9});

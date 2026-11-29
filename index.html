@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stellenkarte Medizintechnik</title>
 <meta name="description" content="Karte der Einstiegsstellen und Zielfirmen in der Medizintechnik in Baden-Württemberg, Bayern, der Schweiz und Österreich.">
-<meta name="theme-color" content="#F4F7F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#FFF6EC" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0D191E" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css">
@@ -14,32 +14,32 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
-  /* Farbschema der Seitenfamilie: Petrol #0B6E79 · Schiefer #13262E · Koralle #E8794F */
+  /* Farbschema der Seitenfamilie: Petrol #00757E · Schiefer #17313A · Koralle #FF562C */
   :root {
-    --bg: #E9EFF1;
+    --bg: #FFF6EC;
     --panel: #F8FAFA;
     --paper: #FFFFFF;
-    --ink: #13262E;
-    --ink2: #4A5E66;
-    --ink3: #6C8088;
-    --line: #D6E0E3;
-    --line2: #E6EDEF;
-    --chip: #EDF2F4;
-    --hover: #F0F5F6;
-    --accent: #0B6E79;
+    --ink: #17313A;
+    --ink2: #4C6670;
+    --ink3: #7A939C;
+    --line: #F0D9C4;
+    --line2: #FBE8D9;
+    --chip: #CFF2F1;
+    --hover: #FFF0DE;
+    --accent: #00757E;
     --accent-ink: #FFFFFF;
-    --accent-soft: #DDEFF1;
-    --coral: #E8794F;
-    --coral-ink: #A9431D;
-    --coral-soft: #FBE7DE;
+    --accent-soft: #BCEFEE;
+    --coral: #FF562C;
+    --coral-ink: #B8340E;
+    --coral-soft: #FFE0D4;
     --open: #0A6670;
     --open-bg: #DDF0F2;
-    --check: #A9431D;
+    --check: #B8340E;
     --check-bg: #FBE6DD;
     --firm: #6B7F87;
     --pin-ring: #FFFFFF;
-    --shadow-sm: 0 1px 2px rgba(19,38,46,.08);
-    --shadow: 0 2px 6px rgba(19,38,46,.08), 0 12px 32px rgba(19,38,46,.12);
+    --shadow-sm: 0 1px 2px rgba(92,45,12,.08);
+    --shadow: 0 2px 6px rgba(92,45,12,.08), 0 12px 32px rgba(92,45,12,.12);
     --sans: "IBM Plex Sans", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
     --ease: cubic-bezier(.16, 1, .3, 1);
@@ -47,21 +47,21 @@
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #0A1418; --panel: #101F25; --paper: #15262D; --ink: #E5EFF1; --ink2: #A3B7BD; --ink3: #7F959C;
-      --line: #24363D; --line2: #1C2D33; --chip: #1A2C33; --hover: #172A31;
-      --accent: #5CC4CF; --accent-ink: #0A1A1F; --accent-soft: #163A40;
-      --coral: #F09A74; --coral-ink: #F5AE8E; --coral-soft: #3A2219;
-      --open: #8ADAE2; --open-bg: #153539; --check: #F5AE8E; --check-bg: #3A2219; --firm: #8EA2A9; --pin-ring: #0A1418;
+      --bg: #0B2229; --panel: #0F2C35; --paper: #10303A; --ink: #EAF7F6; --ink2: #A8C6CB; --ink3: #86AAB1;
+      --line: #1F4A56; --line2: #183C47; --chip: #16424C; --hover: #16404A;
+      --accent: #3ADDE2; --accent-ink: #06242A; --accent-soft: #114A52;
+      --coral: #FF8A66; --coral-ink: #FFB69B; --coral-soft: #44190E;
+      --open: #8ADAE2; --open-bg: #153539; --check: #FFB69B; --check-bg: #44190E; --firm: #8EA2A9; --pin-ring: #0B2229;
       --shadow-sm: 0 1px 2px rgba(0,0,0,.4); --shadow: 0 2px 6px rgba(0,0,0,.35), 0 12px 32px rgba(0,0,0,.45);
       color-scheme: dark;
     }
   }
   :root[data-theme="dark"] {
-    --bg: #0A1418; --panel: #101F25; --paper: #15262D; --ink: #E5EFF1; --ink2: #A3B7BD; --ink3: #7F959C;
-    --line: #24363D; --line2: #1C2D33; --chip: #1A2C33; --hover: #172A31;
-    --accent: #5CC4CF; --accent-ink: #0A1A1F; --accent-soft: #163A40;
-    --coral: #F09A74; --coral-ink: #F5AE8E; --coral-soft: #3A2219;
-    --open: #8ADAE2; --open-bg: #153539; --check: #F5AE8E; --check-bg: #3A2219; --firm: #8EA2A9; --pin-ring: #0A1418;
+    --bg: #0B2229; --panel: #0F2C35; --paper: #10303A; --ink: #EAF7F6; --ink2: #A8C6CB; --ink3: #86AAB1;
+    --line: #1F4A56; --line2: #183C47; --chip: #16424C; --hover: #16404A;
+    --accent: #3ADDE2; --accent-ink: #06242A; --accent-soft: #114A52;
+    --coral: #FF8A66; --coral-ink: #FFB69B; --coral-soft: #44190E;
+    --open: #8ADAE2; --open-bg: #153539; --check: #FFB69B; --check-bg: #44190E; --firm: #8EA2A9; --pin-ring: #0B2229;
     --shadow-sm: 0 1px 2px rgba(0,0,0,.4); --shadow: 0 2px 6px rgba(0,0,0,.35), 0 12px 32px rgba(0,0,0,.45);
     color-scheme: dark;
   }
@@ -285,13 +285,13 @@
   .pin {
     width: 28px; height: 28px; border-radius: 9px; background: var(--c); color: #fff;
     display: grid; place-items: center; font: 500 11.5px/1 var(--mono); letter-spacing: -.03em;
-    border: 2px solid var(--pin-ring); box-shadow: 0 1px 2px rgba(0,0,0,.25), 0 4px 10px rgba(19,38,46,.25);
+    border: 2px solid var(--pin-ring); box-shadow: 0 1px 2px rgba(0,0,0,.25), 0 4px 10px rgba(92,45,12,.25);
     transition: transform .15s var(--ease);
   }
   .pin::after { content: ""; position: absolute; left: 50%; bottom: -6px; width: 8px; height: 8px; background: var(--c); border-right: 2px solid var(--pin-ring); border-bottom: 2px solid var(--pin-ring); transform: translateX(-50%) rotate(45deg); border-bottom-right-radius: 2px; }
   .pin { position: relative; }
   .pin span { position: relative; z-index: 1; }
-  .pin.top { box-shadow: 0 0 0 2px var(--coral), 0 4px 10px rgba(19,38,46,.3); }
+  .pin.top { box-shadow: 0 0 0 2px var(--coral), 0 4px 10px rgba(92,45,12,.3); }
   .leaflet-marker-icon:hover .pin { transform: translateY(-2px); }
   .fpin { width: 14px; height: 14px; border-radius: 50%; background: var(--paper); border: 2.5px solid var(--firm); box-shadow: 0 1px 3px rgba(0,0,0,.25); }
   .fpin.ini { background: var(--coral); border-color: var(--pin-ring); box-shadow: 0 0 0 1.5px var(--coral), 0 1px 3px rgba(0,0,0,.3); }
@@ -303,10 +303,10 @@
   .cl {
     width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
     background: var(--paper); color: var(--ink); font: 600 12.5px/1 var(--mono);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent), 0 3px 10px rgba(19,38,46,.22);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent), 0 3px 10px rgba(92,45,12,.22);
     border: 2px solid var(--accent); transition: transform .15s var(--ease);
   }
-  .cl.firms-only { border-color: var(--firm); box-shadow: 0 0 0 3px color-mix(in srgb, var(--firm) 25%, transparent), 0 4px 12px rgba(19,38,46,.2); color: var(--ink2); }
+  .cl.firms-only { border-color: var(--firm); box-shadow: 0 0 0 3px color-mix(in srgb, var(--firm) 25%, transparent), 0 4px 12px rgba(92,45,12,.2); color: var(--ink2); }
   .leaflet-marker-icon:hover .cl { transform: scale(1.06); }
   .marker-cluster-anim .leaflet-marker-icon, .marker-cluster-anim .leaflet-marker-shadow { transition: transform .3s var(--ease), opacity .3s var(--ease); }
 
@@ -349,6 +349,31 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; scroll-behavior: auto !important; }
   }
+  /* --- Dopamin-Ebene: Palette aus dem Referenzbild (wie assets/site.css) --- */
+  :root{ --sky:#06B7BD; --sky-soft:#CFF2F1; --mango:#FFA233; --mango-soft:#FFE6C4;
+         --peach:#FFBA89; --leaf:#2F8F3E; --btn-ink:#3A1205; }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){ --sky:#3ADDE2; --sky-soft:#16424C; --mango:#FFB45C;
+      --mango-soft:#4A3010; --peach:#FFC9A3; --leaf:#5FD070; --btn-ink:#2A0C02; }
+  }
+  :root[data-theme="dark"]{ --sky:#3ADDE2; --sky-soft:#16424C; --mango:#FFB45C;
+    --mango-soft:#4A3010; --peach:#FFC9A3; --leaf:#5FD070; --btn-ink:#2A0C02; }
+  body{
+    background-image:
+      radial-gradient(60rem 32rem at 6% -6%, color-mix(in srgb,var(--sky) 18%,transparent), transparent 70%),
+      radial-gradient(52rem 30rem at 100% 0%, color-mix(in srgb,var(--mango) 22%,transparent), transparent 68%);
+    background-attachment:fixed; background-repeat:no-repeat;
+  }
+  ::selection{ background:var(--mango); color:var(--btn-ink) }
+  .btn.primary{
+    background:linear-gradient(135deg,var(--mango),var(--coral));
+    border-color:transparent; color:var(--btn-ink); font-weight:600;
+  }
+  .btn.primary:hover{ filter:saturate(1.12) brightness(1.05); border-color:transparent }
+  .btn:hover{ border-color:var(--sky) }
+  input:focus,select:focus,textarea:focus{
+    border-color:var(--sky); box-shadow:0 0 0 3px color-mix(in srgb,var(--sky) 28%,transparent) }
+  :focus-visible{ outline-color:var(--coral) }
 </style>
 </head>
 <body>
@@ -1120,6 +1145,12 @@
   });
   document.getElementById("sort").addEventListener("change", function (e) { state.sort = e.target.value; update(false); });
   if (window.matchMedia && window.matchMedia("(max-width: 860px)").matches) document.getElementById("filters").open = false;
+
+  // Stichwort aus der Adresse übernehmen, z. B. index.html?q=roche (Suche im Menü)
+  try {
+    var urlQ = (new URLSearchParams(location.search).get("q") || "").trim();
+    if (urlQ) { document.getElementById("q").value = urlQ; state.q = urlQ.toLowerCase(); }
+  } catch (_) {}
 
   initMap();
   renderProfil();
