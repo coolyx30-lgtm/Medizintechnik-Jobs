@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bewerbungsunterlagen</title>
-<meta name="description" content="Lebenslauf und Anschreiben für den Berufseinstieg in der Medizintechnik: Aufbau, Stellenanzeigen richtig lesen, Anschreiben in acht Schritten mit Werkstatt zum Ausfüllen, Floskeln und Endkontrolle.">
+<meta name="description" content="Lebenslauf und Anschreiben für den Berufseinstieg in der Medizintechnik: Aufbau, Maschinenlesbarkeit für Bewerbermanagement-Systeme und CV-Parser, Stellenanzeigen richtig lesen, Anschreiben in acht Schritten mit Werkstatt zum Ausfüllen, Floskeln und Endkontrolle.">
 <style>
 :root{--bg:#f6f7f9;--paper:#ffffff;--ink:#18202b;--ink2:#5d6877;--line:#e2e6ec;--chip:#eef1f5;--accent:#1f4e8c;--accent2:#2f7bd8;--a1:#1565c0;--a2:#6a1b9a;--a3:#00838f;--a4:#b45309;--a5:#2e7d32}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#11161c;--paper:#1a2129;--ink:#e7ecf1;--ink2:#9aa7b4;--line:#2c3640;--chip:#232c35;--accent:#8fb6ec;--accent2:#7fb0f0;--a1:#7fb0f0;--a2:#c792ea;--a3:#5fd0d8;--a4:#f0a54a;--a5:#7ccf83}}
@@ -86,7 +86,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
   <p class="lead">Lebenslauf und Anschreiben für den Berufseinstieg in der Medizintechnik: Aufbau und Reihenfolge, Stellenanzeigen systematisch lesen, das Anschreiben in acht Schritten mit einer Werkstatt zum Ausfüllen, Formulierungen, die nicht tragen, und eine Endkontrolle vor dem Absenden.</p>
 </header>
 <nav class="toc" aria-label="Inhalt">
-  <a href="#mappe">Die Mappe</a><a href="#cv">Lebenslauf</a><a href="#lesen">Anzeige lesen</a><a href="#acht">Anschreiben in 8 Schritten</a><a href="#werkstatt">Anschreiben-Werkstatt</a><a href="#einstieg">Einstieg und Schluss</a><a href="#floskeln">Floskeln und KI</a><a href="#final">Endkontrolle</a>
+  <a href="#mappe">Die Mappe</a><a href="#cv">Lebenslauf</a><a href="#parser">Maschinenlesbarkeit</a><a href="#lesen">Anzeige lesen</a><a href="#acht">Anschreiben in 8 Schritten</a><a href="#werkstatt">Anschreiben-Werkstatt</a><a href="#einstieg">Einstieg und Schluss</a><a href="#floskeln">Floskeln und KI</a><a href="#final">Endkontrolle</a>
 </nav>
 
 <section id="mappe">
@@ -94,7 +94,7 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 <p>Eine vollständige Bewerbung besteht aus Anschreiben, Lebenslauf und Zeugnissen – als <b>eine</b> PDF-Datei, sinnvoll benannt, in dieser Reihenfolge. Bei mehr als etwa fünf Dokumenten lohnt ein Inhaltsverzeichnis als zweite Seite, damit niemand im Anhang suchen muss.</p>
 <div class="grid">
   <div class="card" style="--c:var(--a1)"><h3>Anschreiben</h3><p>Eine halbe bis zwei Drittel Seite. Beantwortet eine einzige Frage: Warum bin ich die richtige Person für genau diese Stelle? Wird für jede Bewerbung neu geschrieben.</p></div>
-  <div class="card" style="--c:var(--a3)"><h3>Lebenslauf</h3><p>Zwei Seiten, tabellarisch, mit den Schlüsselwörtern der Anzeige. Wird pro Stelle angepasst – nicht einmal geschrieben und dann überall verschickt.</p></div>
+  <div class="card" style="--c:var(--a3)"><h3>Lebenslauf</h3><p>Zwei bis drei Seiten, einspaltig und tabellarisch, mit den Schlüsselwörtern der Anzeige. Wird pro Stelle angepasst – nicht einmal geschrieben und dann überall verschickt.</p></div>
   <div class="card" style="--c:var(--a4)"><h3>Zeugnisse und Nachweise</h3><p>Abschlusszeugnisse, Leistungsübersicht, Arbeits- und Praktikumszeugnisse, relevante Zertifikate. Nach Wichtigkeit für die Stelle sortiert, nicht nach Datum.</p></div>
 </div>
 </section>
@@ -114,12 +114,43 @@ footer{margin-top:40px;border-top:1px solid var(--line);padding-top:12px;font-si
 <ul>
   <li><b>Spezialisierung ausschreiben</b> statt nur „M.Sc. Medizintechnik“: Vertiefungen, Schwerpunktfächer und Themen der Abschlussarbeit sind das, wonach gesucht wird.</li>
   <li><b>Note und Ort</b> konsistent anordnen – in jeder Station an derselben Stelle der Zeile.</li>
-  <li><b>Stationen zusammenfassen</b>, wenn sie inhaltlich zusammengehören: eine Forschungsarbeit und die zugehörige Hilfskrafttätigkeit am selben Institut ergeben einen starken Eintrag statt zweier schwacher.</li>
+  <li><b>Stationen zusammenfassen</b>, wenn sie inhaltlich zusammengehören: eine Forschungsarbeit und die zugehörige Hilfskrafttätigkeit am selben Institut ergeben einen starken Eintrag statt zweier schwacher. Achtung: Bewerbermanagement-Systeme lesen das anders – dazu der <a href="#parser">Abschnitt zur Maschinenlesbarkeit</a>.</li>
   <li><b>Projekte stellenabhängig aufnehmen oder weglassen.</b> Ein Industrieprojekt aus dem Studium gehört in die Bewerbung, wenn es zum Produkt oder zur Methode passt – sonst kostet es nur Platz.</li>
   <li><b>Freiwilligendienst</b> mit den dort erworbenen sozialen Kompetenzen versehen, wenn die Stelle Kontakt zu Anwender:innen, Kliniken oder Patient:innen hat.</li>
   <li><b>Kein Foto-Zwang</b>, aber wenn Foto, dann professionell und aktuell. Keine Angaben zu Familienstand, Religion oder Gesundheit.</li>
 </ul>
 <p class="note">Zwei Grundvarianten anzulegen lohnt sich: eine mit Schwerpunkt Entwicklung und Konstruktion, eine mit Schwerpunkt Qualität und Regulatorik. Für jede Bewerbung wird dann nur noch justiert, statt jedes Mal neu sortiert zu werden. Welche Richtungen es gibt und was sie jeweils verlangen, steht in der <a href="../karriere/">Karriere-Recherche</a>.</p>
+</section>
+
+<section id="parser">
+<h2>Maschinenlesbarkeit: der erste Leser ist ein Programm</h2>
+<p>Bei größeren Unternehmen landet die Bewerbung zuerst in einem Bewerbermanagement-System. Ein sogenannter CV-Parser liest den Lebenslauf aus und überträgt Abschluss, Note, Berufserfahrung, Sprachen und Kenntnisse in eine Datenbank, die später nach Stichworten durchsucht wird. Was das Programm nicht erkennt, wird nicht übertragen – und steht damit für die Suche der Personalabteilung nicht zur Verfügung. Laut einer Befragung des Institute for Competitive Recruiting nutzen über 70 Prozent der deutschen Unternehmen solche Systeme; der SPIEGEL hat 2021 mit einem Bewerbungsberater einen fiktiven Lebenslauf durch einen Parser geschickt und sieben wiederkehrende Stolperstellen gefunden (<a href="https://www.spiegel.de/start/lebenslauf-schreiben-diese-fehler-sollten-sie-vermeiden-a-e911c8d9-64f0-4433-978b-6f1565df99bb">SPIEGEL Start, „Computer says no“</a>).</p>
+<p>Das Gute daran: Jede dieser Stolperstellen lässt sich in zehn Minuten beseitigen. Übersetzt auf einen Lebenslauf aus der Medizintechnik:</p>
+<div class="tblwrap"><table>
+<tr><th>Stolperstelle</th><th>Was dabei schiefgeht</th><th>Was stattdessen funktioniert</th></tr>
+<tr><td>Studienbezeichnung</td><td>Ein spezialisierter Studiengang enthält den Oberbegriff nicht, nach dem gesucht wird – die Bewerbung fällt beim Pflichtkriterium durch</td><td>Den Begriff aus der Anzeige wörtlich verwenden, notfalls ergänzend: „M.Sc. Medizintechnik (Biomedical Engineering)“</td></tr>
+<tr><td>Abschlussnote</td><td>Steht die Note in derselben Zeile wie der Studiengang und ohne das Wort „Abschlussnote“, erkennt der Parser sie nicht oder ordnet sie falsch zu</td><td>Eigene Zeile, mit Bezeichnung: „Abschlussnote: 1,7“ – getrennt für Bachelor und Master</td></tr>
+<tr><td>Sprachniveaus</td><td>Die Kürzel aus dem Referenzrahmen werden gelegentlich als Führerscheinklasse gelesen; mehrere Sprachen in einer Zeile fallen ganz weg</td><td>Pro Sprache eine Zeile und Klartext: „Englisch: verhandlungssicher (C1)“, „Spanisch: Grundkenntnisse (A2)“. Deutsch ausdrücklich nennen, wenn die Anzeige es fordert – der Parser schließt das nicht aus dem Abitur</td></tr>
+<tr><td>Grafische Elemente</td><td>Balken, Sterne und Skill-Diagramme für Software- oder Methodenkenntnisse sind für das Programm unsichtbar</td><td>Einfache Aufzählung mit Klartext: „PTC Creo (fortgeschritten)“, „MATLAB“, „Python“, „ANSYS Maxwell“</td></tr>
+<tr><td>Datumsformate</td><td>Der Wechsel zwischen Jahres-, Monats- und Tagesangaben führt dazu, dass Stationen zusammenlaufen oder eine falsche Dauer entsteht</td><td>Durchgehend MM.JJJJ, auch wenn das bedeutet, bei alten Stationen auf den Monat zu runden</td></tr>
+<tr><td>Abkürzungen</td><td>Branchenkürzel werden nicht verstanden und manchmal in die falsche Kategorie einsortiert</td><td>Beim ersten Vorkommen ausschreiben: „In-vitro-Diagnostik (IVD)“, „Verifikation und Validierung (V&amp;V)“, „Medical Device Regulation (MDR)“, „Design of Experiments (DoE)“</td></tr>
+<tr><td>Mehrere Rollen in einer Firma</td><td>Werden Praktikum, Werkstudium und Abschlussarbeit beim selben Unternehmen in einem Eintrag zusammengefasst, erkennt der Parser meist nur eine davon</td><td>Jede Rolle als eigene Station mit eigenem Zeitraum und eigener Beschreibung</td></tr>
+<tr><td>Zweispaltiges Layout</td><td>Viele Parser lesen zeilenweise über die ganze Breite – Inhalte aus beiden Spalten werden vermischt</td><td>Einspaltig bleiben. Lieber zwei bis drei Seiten als eine gepresste Seite mit Spalten</td></tr>
+</table></div>
+<div class="box">
+<h3>Wenn sich zwei gute Ratschläge widersprechen</h3>
+<p>Zwei Empfehlungen aus der klassischen Bewerbungsberatung stehen gegen die Logik der Parser. Beide Seiten haben recht – es kommt darauf an, wer zuerst liest:</p>
+<ul>
+  <li><b>Stationen zusammenfassen oder trennen?</b> Für das menschliche Auge wirkt „Forschungsarbeit und wissenschaftliche Hilfskrafttätigkeit am selben Institut“ als ein starker Block. Der Parser erkennt davon meist nur eine Rolle. <b>Kompromiss:</b> eine gemeinsame Überschrift mit der Institution, darunter die Rollen als eigene Einträge mit eigenem Zeitraum.</li>
+  <li><b>Zwei Seiten oder mehr?</b> Die Zwei-Seiten-Regel stammt aus der Zeit, in der zuerst ein Mensch gelesen hat. Wo ein System vorsortiert, ist eine dritte Seite besser als weggelassene Schlüsselwörter oder ein Spaltenlayout. Die Reihenfolge bleibt entscheidend: Das Wichtigste gehört trotzdem auf Seite eins.</li>
+</ul>
+<p>Bei kleinen und mittleren Herstellern – also einem großen Teil der Medizintechnik in Baden-Württemberg – liest oft weiterhin direkt ein Mensch. Die Parser-Regeln schaden dort nicht, kosten aber auch nichts. Umgekehrt gilt: Bei Konzernen mit Online-Portal sind sie die Eintrittskarte.</p>
+</div>
+<h3>Zwei praktische Konsequenzen</h3>
+<ul>
+  <li><b>PDF ja, aber ein echtes.</b> Ein aus der Textverarbeitung exportiertes PDF bleibt maschinenlesbar. Ein eingescannter oder als Bild exportierter Lebenslauf enthält für den Parser keinen Text. Probe: Im PDF-Betrachter den Text markieren und kopieren – kommt nichts an, kommt auch beim System nichts an.</li>
+  <li><b>Das Anschreiben bleibt trotzdem wichtig</b>, nur an späterer Stelle: Es wirkt erst, wenn die Vorauswahl überstanden ist und ein Mensch die Unterlagen öffnet.</li>
+</ul>
 </section>
 
 <section id="lesen">
@@ -257,7 +288,7 @@ drawWS();
 /* Endkontrolle */
 const FINAL = [
  ["Inhalt", ["Jede Muss-Anforderung der Anzeige kommt vor","Zu jeder Hauptaufgabe gibt es ein eigenes Beispiel","Der Unternehmensbezug ist konkret und nicht austauschbar","Verfügbarkeit genannt, Gehaltsvorstellung falls gefordert"]],
- ["Form", ["Anschreiben höchstens zwei Drittel Seite","Lebenslauf zwei Seiten, Kurzprofil oben","Richtige Ansprechperson, korrekt geschrieben","Firmenname und Stellenbezeichnung überall korrekt"]],
+ ["Form", ["Anschreiben höchstens zwei Drittel Seite","Lebenslauf einspaltig, Kurzprofil oben, höchstens drei Seiten","Richtige Ansprechperson, korrekt geschrieben","Firmenname und Stellenbezeichnung überall korrekt"]],
  ["Technik", ["Alles in einer PDF-Datei, sinnvoll benannt","Dateigröße passend für das Bewerbungsportal","Links und Anhänge funktionieren","Laut gelesen und von einer zweiten Person geprüft"]]
 ];
 const FKEY = "unterlagen-final-v1";
